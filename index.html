@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deniz ile Tanış!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="background-lines"></div>
+
+    <!-- Admin Login Button -->
+    <div id="admin-login-btn" class="admin-login-btn" title="Admin Paneli">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </div>
+
+    <!-- PAGE 1: Intro -->
+    <section id="page-intro" class="page active">
+        <div class="glass-card">
+            <h1 class="fancy-title">Deniz ile tanışmak ister misin? <br><span>Alttaki formu doldur!</span><span style="font-size: 1rem; color: #ffb6c1; text-shadow: none; margin-top: 10px;">💕✨ Deniz ✨💕</span></h1>
+            
+            <div class="profile-info">
+                <div class="info-item">
+                    <span class="label">Yaş</span>
+                    <span class="value">18</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Kilo</span>
+                    <span class="value">55</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Boy</span>
+                    <span class="value">169</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Tırnak Fotoğrafı</span>
+                    <span class="value">Günde 3 kez</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Hobiler</span>
+                    <span class="value">Discord'da takılmak, Müzik dinlemek</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">İlişki Durumu</span>
+                    <span class="value highlight">Müsait 😉</span>
+                </div>
+            </div>
+
+            <button id="btn-accept" class="primary-btn">
+                Eğer bunları kabul ediyorsanız bu butona tıklayın
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 2: Form -->
+    <section id="page-form" class="page hidden">
+        <div class="glass-card form-card">
+            <h2 class="form-title">Kendinden Bahset</h2>
+            <form id="application-form">
+                <div class="form-group">
+                    <input type="text" id="name" required placeholder=" ">
+                    <label for="name">İsim</label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="number" id="age" required placeholder=" ">
+                        <label for="age">Yaş</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="height" required placeholder=" ">
+                        <label for="height">Boy (cm)</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="weight" required placeholder=" ">
+                        <label for="weight">Kilo (kg)</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="hair" required placeholder=" ">
+                        <label for="hair">Saç Rengi</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="skin" required placeholder=" ">
+                        <label for="skin">Ten Rengi</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="activities" required placeholder=" ">
+                    <label for="activities">Aktiviteler</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="car" required placeholder=" ">
+                    <label for="car">Araba (Var mı/Model)</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="games" required placeholder=" ">
+                    <label for="games">Oynadığı Oyunlar</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="ranks" required placeholder=" ">
+                    <label for="ranks">Oynadığı Oyundaki Ranklar</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="number" id="voice" min="1" max="10" required placeholder=" ">
+                    <label for="voice">Ses Kalınlığı (1-10 arası)</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="discord" required placeholder=" ">
+                    <label for="discord">Discord İsminiz</label>
+                </div>
+
+                <button type="submit" class="primary-btn submit-btn">
+                    Başvuru Gönder
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PAGE 3: Success Modal -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <div class="success-icon">💖✨</div>
+            <h3>Harika! UwU</h3>
+            <p>Başvurunuz gönderilmiştir lütfen bekleyiniz.</p>
+            <p style="font-size: 0.9rem; margin-top: 10px; color: var(--primary-color);">Ekran 3 saniye içinde kapanacak...</p>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Admin Panel -->
+    <section id="page-admin" class="page hidden">
+        <div class="glass-card admin-card">
+            <div class="admin-header">
+                <h2 class="form-title">Başvurular</h2>
+                <button id="btn-close-admin" class="primary-btn" style="padding: 0.5rem 1.5rem; width: auto;">Geri Dön</button>
+            </div>
+            <div class="admin-content" id="admin-list">
+                <!-- Applications will be listed here -->
+            </div>
+            <button id="btn-clear-data" class="primary-btn" style="background: linear-gradient(135deg, #444, #222); box-shadow: none; margin-top: 1rem;">Tüm Başvuruları Sil</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
